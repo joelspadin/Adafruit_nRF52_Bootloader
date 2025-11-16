@@ -22,8 +22,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef _MARTEN_22_H_
-#define _MARTEN_22_H_
+#ifndef _MARTEN_NUMPAD_H_
+#define _MARTEN_NUMPAD_H_
 
 #define _PINNUM(port, pin)    ((port)*32 + (pin))
 
@@ -46,7 +46,7 @@
 // BLE OTA
 //--------------------------------------------------------------------+
 #define BLEDIS_MANUFACTURER  "Joel Spadin"
-#define BLEDIS_MODEL         "Marten 22"
+#define BLEDIS_MODEL         "Marten Numpad"
 
 //--------------------------------------------------------------------+
 // USB
@@ -55,9 +55,9 @@
 #define USB_DESC_UF2_PID       0x615E
 #define USB_DESC_CDC_ONLY_PID  0x615E
 
-#define UF2_PRODUCT_NAME  "Marten 22"
-#define UF2_VOLUME_LABEL  "Marten 22"
-#define UF2_BOARD_ID      "nRF52840-Marten-22-v1"
-#define UF2_INDEX_URL     "https://github.com/joelspadin"
+#define UF2_PRODUCT_NAME  "Marten Numpad"
+#define UF2_VOLUME_LABEL  "Marten Numpad"
+#define UF2_BOARD_ID      "nRF52840-Marten-Numpad"
+#define UF2_INDEX_URL     "https://github.com/joelspadin/marten_numpad"
 
-#endif // _MARTEN_22_H_
+#endif // _MARTEN_NUMPAD_H_

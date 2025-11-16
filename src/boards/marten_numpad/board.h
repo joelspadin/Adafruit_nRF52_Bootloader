@@ -56,7 +56,7 @@
 #define USB_DESC_CDC_ONLY_PID  0x615E
 
 #define UF2_PRODUCT_NAME  "Marten Numpad"
-#define UF2_VOLUME_LABEL  "Marten Numpad"
+#define UF2_VOLUME_LABEL  "Marten"
 #define UF2_BOARD_ID      "nRF52840-Marten-Numpad"
 #define UF2_INDEX_URL     "https://github.com/joelspadin/marten_numpad"
 

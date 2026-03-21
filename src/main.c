@@ -193,7 +193,7 @@ int main(void) {
   // Return when DFU process is complete (or not entered at all)
   check_dfu_mode();
 
-  // Check if we must reenter the bootloader after reset, instead of 
+  // Check if we must reenter the bootloader after reset, instead of
   // launching the user application
   bool bootloader_must_be_reentered = bootloader_must_reset_to_self();
 
@@ -207,8 +207,8 @@ int main(void) {
    * - sd_softdevice_vector_table_base_set(APP_ADDR)
    * - jump to App reset
    */
-  if (!bootloader_must_be_reentered && 
-       bootloader_app_is_valid() && 
+  if (!bootloader_must_be_reentered &&
+       bootloader_app_is_valid() &&
       !bootloader_dfu_sd_in_progress()) {
     PRINTF("App is valid\r\n");
     if (is_sd_existed()) {
@@ -228,13 +228,13 @@ int main(void) {
   }
 
   // No application was loaded or we need to reenter the bootloader
-  
-  // Reset the system with the OTA DFU update in case we were in it, 
+
+  // Reset the system with the OTA DFU update in case we were in it,
   // to allow completion of FLASHING, otherwise, default to normal reset
   if (_ota_was_connected) {
     NRF_POWER->GPREGRET = DFU_MAGIC_OTA_RESET;
   }
-  
+
   NVIC_SystemReset();
 }
 
@@ -287,9 +287,9 @@ static void check_dfu_mode(void) {
   }
 
 #ifdef DEFAULT_TO_OTA_DFU
-  // Default to OTA DFU mode, instead of Serial DFU mode, if there is no app present, 
+  // Default to OTA DFU mode, instead of Serial DFU mode, if there is no app present,
   // because otherwise, if there is no application, it will restart in Serial DFU mode,
-  // making it IMPOSSIBLE to recover devices in the field if there are no user 
+  // making it IMPOSSIBLE to recover devices in the field if there are no user
   // accessible USB ports
   if (!valid_app || dfu_start) {
     _ota_dfu = 1;
@@ -336,7 +336,7 @@ static void check_dfu_mode(void) {
     // Initiate an update of the firmware.
     if (APP_ASKS_FOR_SINGLE_TAP_RESET() || uf2_dfu || serial_only_dfu) {
       // If USB is not enumerated in 3s (eg. because we're running on battery), we restart into app.
-      bootloader_dfu_start(_ota_dfu, 3000, true);
+      bootloader_dfu_start(_ota_dfu, 10000, true);
     } else {
       // No timeout if bootloader requires user action (double-reset).
       bootloader_dfu_start(_ota_dfu, 0, false);
@@ -446,13 +446,13 @@ static uint32_t ble_stack_init(void) {
 
   // Configure SoftDevice PA / LNA assist if required
 #if defined(GPIO_PA_PIN) || defined(GPIO_LNA_PIN)
-  
+
   static const uint32_t gpio_toggle_ch = 0;
   static const uint32_t ppi_set_ch = 0;
   static const uint32_t ppi_clr_ch = 1;
-  
+
   varclr(&opt);
-  
+
   // Common PA / LNA config
   // GPIOTE channel
   opt.common_opt.pa_lna.gpiote_ch_id = gpio_toggle_ch;
@@ -460,7 +460,7 @@ static uint32_t ble_stack_init(void) {
   opt.common_opt.pa_lna.ppi_ch_id_clr = ppi_clr_ch;
   // PPI channel for pin setting
   opt.common_opt.pa_lna.ppi_ch_id_set = ppi_set_ch;
-  
+
 # if defined(GPIO_PA_PIN)
   // -- PA config --
   // Set the pin to be active high
@@ -477,7 +477,7 @@ static uint32_t ble_stack_init(void) {
   opt.common_opt.pa_lna.lna_cfg.active_high = GPIO_LNA_PIN_ACTIVE_STATE;
   // Enable toggling
   opt.common_opt.pa_lna.lna_cfg.enable = 1;
-  
+
   // The GPIO pin to toggle
   opt.common_opt.pa_lna.lna_cfg.gpio_pin = GPIO_LNA_PIN;
   sd_ble_opt_set(BLE_COMMON_OPT_PA_LNA, &opt);
@@ -485,11 +485,11 @@ static uint32_t ble_stack_init(void) {
 
   // Set TX power for scan responses
   sd_ble_gap_tx_power_set(BLE_GAP_TX_POWER_ROLE_SCAN_INIT, 0, RADIO_TXPOWER_TXPOWER_Neg8dBm);
-  
+
   // Set TX power for advertisements
   sd_ble_gap_tx_power_set(BLE_GAP_TX_POWER_ROLE_ADV, 0, RADIO_TXPOWER_TXPOWER_Neg8dBm);
   // (Tx power setting for connections inherit the scan or advertising power setting)
-  
+
 #endif
 
   return NRF_SUCCESS;

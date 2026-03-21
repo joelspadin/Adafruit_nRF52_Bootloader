@@ -25,39 +25,35 @@
 #ifndef _MARTEN_NUMPAD_H_
 #define _MARTEN_NUMPAD_H_
 
-#define _PINNUM(port, pin)    ((port)*32 + (pin))
-
 //--------------------------------------------------------------------+
 // LED
 //--------------------------------------------------------------------+
 #define LEDS_NUMBER         1
-#define LED_PRIMARY_PIN     _PINNUM(1, 9)
+#define LED_PRIMARY_PIN     PINNUM(1, 9)
 #define LED_STATE_ON        1
 
 //--------------------------------------------------------------------+
 // BUTTON
 //--------------------------------------------------------------------+
-#define BUTTONS_NUMBER      2
-#define BUTTON_DFU          _PINNUM(0, 18)  // Reset
-#define BUTTON_FRESET       _PINNUM(0, 20)  // Not connected
+#define BUTTON_DFU          PINNUM(0, 18)  // Reset
 #define BUTTON_PULL         NRF_GPIO_PIN_PULLUP
 
 //--------------------------------------------------------------------+
 // BLE OTA
 //--------------------------------------------------------------------+
-#define BLEDIS_MANUFACTURER  "Joel Spadin"
-#define BLEDIS_MODEL         "Marten Numpad"
+#define BLEDIS_MANUFACTURER "Joel Spadin"
+#define BLEDIS_MODEL        "Marten Numpad"
 
 //--------------------------------------------------------------------+
 // USB
 //--------------------------------------------------------------------+
-#define USB_DESC_VID           0x1D50
-#define USB_DESC_UF2_PID       0x615E
-#define USB_DESC_CDC_ONLY_PID  0x615E
+#define USB_DESC_VID            0x1D50
+#define USB_DESC_UF2_PID        0x615E
+#define USB_DESC_CDC_ONLY_PID   0x615E
 
-#define UF2_PRODUCT_NAME  "Marten Numpad"
-#define UF2_VOLUME_LABEL  "Marten"
-#define UF2_BOARD_ID      "nRF52840-Marten-Numpad"
-#define UF2_INDEX_URL     "https://github.com/joelspadin/marten_numpad"
+#define UF2_PRODUCT_NAME    "Marten Numpad"
+#define UF2_VOLUME_LABEL    "Marten"
+#define UF2_BOARD_ID        "nRF52840-Marten-Numpad"
+#define UF2_INDEX_URL       "https://github.com/joelspadin/marten_numpad"
 
 #endif // _MARTEN_NUMPAD_H_
